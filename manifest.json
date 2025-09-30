@@ -1,0 +1,45 @@
+{
+    "manifest_version": 3,
+    "name": "XCraper",
+    "version": "1.0.0",
+    "description": "Download media in bulk from an X profile",
+    "icons": {
+        "128": "logo.png"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "downloads"
+    ],
+    "host_permissions": [
+        "https://x.com/*",
+        "https://pbs.twimg.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "128": "logo.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://x.com/*/media"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "lib/jszip.min.js"
+            ],
+            "matches": [
+                "https://x.com/*"
+            ]
+        }
+    ]
+}
